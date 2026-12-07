@@ -15,6 +15,8 @@ export type SocialLink = {
 export const site = {
   name: "CHK Construction Corp.",
   legalName: "CHK Construction Corporation",
+  // New brand line written for this site (not from chkconstruction.com).
+  tagline: "Built to outlast the city.",
   foundedYear: 1999,
   serviceArea: {
     short: "NY · NJ · CT",
