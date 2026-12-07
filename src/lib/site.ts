@@ -37,6 +37,8 @@ export const site = {
   },
   // Google Maps search for the office address above.
   mapsHref: "https://www.google.com/maps/search/?api=1&query=23-57+83rd+Street+Suite+5+Elmhurst+NY+11370",
+  // Embeddable Google Map of the same address (no API key needed).
+  mapsEmbedSrc: "https://www.google.com/maps?q=23-57+83rd+Street,+Elmhurst,+NY+11370&output=embed",
   hours: {
     full: "Mon–Sat, 7:00 AM–8:00 PM",
     short: "Mon–Sat, 7 AM–8 PM",
