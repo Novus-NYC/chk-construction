@@ -5,12 +5,14 @@ import Reveal from "@/lib/components/reveal"
 import RoofMark from "@/lib/components/roof-mark"
 import { Eyebrow } from "@/lib/components/section-heading"
 import { formatPostDate, postArchiveHref, posts } from "@/lib/content"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Blog",
   description:
     "Field notes from CHK Construction for NYC property owners and managers: codes and compliance, roofs, facades, concrete and interior work.",
-}
+  path: "/blog",
+})
 
 // DRAFT: posts currently live on chkconstruction.com, so every link opens there
 // in a new tab. TODO(mentor): decide whether posts move onto this site.

@@ -9,13 +9,15 @@ import RoofMark from "@/lib/components/roof-mark"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
 import SectorSkyline from "@/lib/components/services/sector-skyline"
 import { services } from "@/lib/content"
+import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
   description:
     "Facade restoration, roofing and waterproofing, concrete work and interior remodeling for residential and commercial buildings in NY, NJ and CT.",
-}
+  path: "/services",
+})
 
 // Action-specific labels for each service's estimate button.
 const estimateLabels: Record<(typeof services)[number]["id"], string> = {

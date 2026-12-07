@@ -5,12 +5,14 @@ import PageHero from "@/lib/components/page-hero"
 import Reveal from "@/lib/components/reveal"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
 import { services } from "@/lib/content"
+import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
   description: `Request an estimate from ${site.name} Call ${site.phone.display} or visit ${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}.`,
-}
+  path: "/contact",
+})
 
 const nextSteps = [
   { title: "We call you back", body: "We listen to what's going on and ask a few questions about the building." },
@@ -36,7 +38,10 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         lead="Send the address and what's going on. We'll call you back to set up a site visit and an estimate."
       />
 
-      <section className="bg-grid-light py-16 md:py-24">
+      <section aria-labelledby="request-estimate" className="bg-grid-light py-16 md:py-24">
+        <h2 id="request-estimate" className="sr-only">
+          Request an estimate
+        </h2>
         <div className="container grid items-start gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
           <EstimateForm variant="full" defaultService={preselected} />
 
@@ -75,7 +80,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               href={site.mapsHref}
               target="_blank"
               rel="noreferrer"
-              className="-mt-2 font-display text-sm font-bold uppercase tracking-[0.06em] underline decoration-orange decoration-2 underline-offset-[6px] transition-colors hover:text-orange-deep"
+              className="-my-1 justify-self-start py-2 font-display text-sm font-bold uppercase tracking-[0.06em] underline decoration-orange decoration-2 underline-offset-[6px] transition-colors hover:text-orange-deep"
             >
               Open in Google Maps →<span className="sr-only"> (opens in a new tab)</span>
             </a>

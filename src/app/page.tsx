@@ -10,6 +10,14 @@ import ProcessSteps from "@/lib/components/process-steps"
 import Reveal from "@/lib/components/reveal"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
 import { formatPostDate, posts, projectLog, projectPhotos, services } from "@/lib/content"
+import { pageMetadata } from "@/lib/metadata"
+import { site } from "@/lib/site"
+
+// No title here, so the layout default title is used.
+export const metadata = pageMetadata({
+  description: `Facade restoration, roofing and waterproofing, concrete work and interior remodeling across ${site.serviceArea.long} since ${site.foundedYear}.`,
+  path: "/",
+})
 
 // Three photos for the homepage project mosaic: one tall, two square.
 const mosaic = ["fire-escape-brick", "rooftop-rigging", "exterior-wall-coating"].map(

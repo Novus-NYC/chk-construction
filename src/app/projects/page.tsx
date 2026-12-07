@@ -5,11 +5,13 @@ import ProjectGrid from "@/lib/components/projects/project-grid"
 import Reveal from "@/lib/components/reveal"
 import SectionHeading from "@/lib/components/section-heading"
 import { projectLog } from "@/lib/content"
+import { pageMetadata } from "@/lib/metadata"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description: "Facade, roofing and interior work by CHK Construction crews on buildings across the Tri-State area.",
-}
+  path: "/projects",
+})
 
 export default function ProjectsPage() {
   return (
@@ -21,8 +23,11 @@ export default function ProjectsPage() {
         lead="Real CHK crews on real buildings across the Tri-State area. Filter by trade to see the kind of work you need."
       />
 
-      <section className="bg-paper py-16 md:py-24">
+      <section aria-labelledby="project-photos" className="bg-paper py-16 md:py-24">
         <div className="container">
+          <h2 id="project-photos" className="sr-only">
+            Project photos
+          </h2>
           <ProjectGrid />
         </div>
       </section>

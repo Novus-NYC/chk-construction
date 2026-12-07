@@ -13,6 +13,8 @@ export type SocialLink = {
 }
 
 export const site = {
+  // TODO(mentor): confirm the launch domain. Used for canonical URLs, social previews and the sitemap.
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://chkconstruction.com",
   name: "CHK Construction Corp.",
   legalName: "CHK Construction Corporation",
   // New brand line written for this site (not from chkconstruction.com).

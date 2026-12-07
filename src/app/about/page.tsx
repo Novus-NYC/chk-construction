@@ -6,12 +6,14 @@ import ProcessSteps from "@/lib/components/process-steps"
 import Reveal from "@/lib/components/reveal"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
 import { projectPhotos } from "@/lib/content"
+import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: `${site.name} has handled facade, roofing, concrete and interior work across ${site.serviceArea.long} since ${site.foundedYear}.`,
-}
+  path: "/about",
+})
 
 // Mission and vision, lightly trimmed from chkconstruction.com.
 const mission =

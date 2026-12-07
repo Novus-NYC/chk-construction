@@ -3,6 +3,7 @@ import { Archivo, Montserrat } from "next/font/google"
 import "./globals.css"
 import Navbar from "@/lib/components/navbar"
 import Footer from "@/lib/components/footer"
+import { defaultTitle } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
 // Display face: bold, uppercase headlines and labels.
@@ -23,8 +24,10 @@ const archivo = Archivo({
 })
 
 export const metadata: Metadata = {
+  // Turns relative paths (canonical URLs, preview image) into full URLs.
+  metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Facade, Roofing, Concrete and Interior Contractors`,
+    default: defaultTitle,
     template: `%s | ${site.name}`,
   },
   description: `Facade restoration, roofing and waterproofing, concrete work and interior remodeling across ${site.serviceArea.long} since ${site.foundedYear}.`,
