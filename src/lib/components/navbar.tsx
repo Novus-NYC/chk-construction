@@ -1,21 +1,22 @@
-"use client"
-
 import Link from "next/link"
+import { navLinks, site } from "@/lib/site"
 
+// Temporary: links now point to the new routes. Full sticky navbar comes next.
 export default function Navbar() {
   return (
-    <nav className="w-full border-b bg-white">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <div className="text-xl font-semibold">
-          <Link href="/">Business Name</Link>
-        </div>
-
+    <header className="w-full bg-charcoal text-white">
+      <nav aria-label="Main" className="container flex items-center justify-between py-4">
+        <Link href="/" className="font-display font-bold">
+          {site.name}
+        </Link>
         <div className="flex gap-6 text-sm">
-          <Link href="/">Home</Link>
-          <Link href="/pages/about">About</Link>
-          <Link href="/pages/contact">Contact</Link>
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   )
 }

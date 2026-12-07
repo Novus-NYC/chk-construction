@@ -1,20 +1,16 @@
-import Link from "next/link"
+import { novusCredit, site } from "@/lib/site"
 
+// Temporary: business name and Novus credit now come from site.ts. Full footer comes next.
 export default function Footer() {
   return (
-    <footer className="border-t mt-16">
-      <div className="max-w-6xl mx-auto px-6 py-8 text-sm text-gray-500 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <div>© {new Date().getFullYear()} Business Name</div>
-          <Link
-            href="https://www.novusnyc.org/"
-            target="_blank"
-            rel="noreferrer"
-            className="text-[#F6B78D] hover:text-[#F6B78D] hover:underline"
-          >
-            Made by Novus
-          </Link>
-        </div>
+    <footer className="bg-charcoal-900 text-steel-100">
+      <div className="container flex flex-col gap-2 py-8 text-sm sm:flex-row sm:justify-between">
+        <span>
+          © {new Date().getFullYear()} {site.name} All rights reserved.
+        </span>
+        <a href={novusCredit.href} target="_blank" rel="noreferrer" className="hover:text-amber hover:underline">
+          {novusCredit.label}
+        </a>
       </div>
     </footer>
   )

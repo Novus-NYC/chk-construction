@@ -2,11 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body {
-  padding: 0;
-  margin: 0;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-charcoal antialiased;
+  }
+
+  /* Keep in-page anchor targets clear of the sticky navbar. */
+  [id] {
+    scroll-margin-top: 6.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme("colors.orange.DEFAULT");
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    @apply bg-amber text-charcoal;
+  }
 }
 
-* {
-  box-sizing: border-box;
+@layer utilities {
+  /* Blueprint grid backgrounds from the design reference. */
+  .bg-grid-dark {
+    background-color: theme("colors.charcoal.DEFAULT");
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-grid-light {
+    background-color: theme("colors.paper");
+    background-image:
+      linear-gradient(rgb(42 47 54 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(42 47 54 / 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* Reduced motion: no smooth scrolling, no transitions or animations. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
