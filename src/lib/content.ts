@@ -192,7 +192,50 @@ export const posts: Post[] = [
     date: "2026-05-18",
     href: "https://chkconstruction.com/?p=684",
   },
+  {
+    title: "Spring Building Inspection Checklist for NYC, NJ, and CT Properties",
+    date: "2026-05-09",
+    href: "https://chkconstruction.com/?p=680",
+  },
+  {
+    title: "Interior Remodeling for Occupied Buildings: How to Renovate Without Disrupting Tenants or Staff?",
+    date: "2026-04-29",
+    href: "https://chkconstruction.com/?p=675",
+  },
+  {
+    title: "Concrete Sidewalk, Slab, or Structural Repair: What Type of Concrete Work Does Your Property Need?",
+    date: "2026-04-20",
+    href: "https://chkconstruction.com/?p=672",
+  },
+  {
+    title: "Roof Leak or Waterproofing Failure? How to Tell What's Really Causing the Problem?",
+    date: "2026-04-12",
+    href: "https://chkconstruction.com/?p=669",
+  },
+  {
+    title: "How NYC Property Owners Can Spot Facade Problems Before They Become Expensive Repairs?",
+    date: "2026-04-04",
+    href: "https://chkconstruction.com/?p=664",
+  },
+  {
+    title: "The Property Manager's Guide to Capital Improvement Planning",
+    date: "2026-03-26",
+    href: "https://chkconstruction.com/?p=658",
+  },
+  {
+    title: "Fire Escape Repair & Certification: Safety Standards for Tri-State Landlords",
+    date: "2026-03-20",
+    href: "https://chkconstruction.com/?p=653",
+  },
+  {
+    title: "Adaptive Reuse: Converting Queens Warehouses into Offices",
+    date: "2026-03-12",
+    href: "https://chkconstruction.com/?p=650",
+  },
 ]
+
+// Full post archive on the current site (more posts than listed above).
+export const postArchiveHref = "https://chkconstruction.com/?page_id=419"
 
 // "May 28, 2026" style, no leading zeroes.
 export function formatPostDate(isoDate: string) {

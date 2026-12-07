@@ -159,7 +159,7 @@ export default function HomePage() {
             </ButtonLink>
           </div>
           <ul className="border-b-[1.5px] border-charcoal">
-            {posts.map((post, index) => (
+            {posts.slice(0, 2).map((post, index) => (
               <li key={post.href} className={index === 0 ? "border-t-[1.5px] border-charcoal" : "border-t border-steel-200"}>
                 <a
                   href={post.href}
