@@ -35,6 +35,8 @@ export const site = {
     region: "NY",
     postalCode: "11370",
   },
+  // Google Maps search for the office address above.
+  mapsHref: "https://www.google.com/maps/search/?api=1&query=23-57+83rd+Street+Suite+5+Elmhurst+NY+11370",
   hours: {
     full: "Mon–Sat, 7:00 AM–8:00 PM",
     short: "Mon–Sat, 7 AM–8 PM",
