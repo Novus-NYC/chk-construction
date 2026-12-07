@@ -1,5 +1,10 @@
 import { site } from "@/lib/site"
 
+// Non-breaking spaces so "8:00 PM" and "Suite #5" never split across lines.
+function keepTogether(text: string) {
+  return text.replace(/ (AM|PM|#)/g, " $1")
+}
+
 type ContactDetailsProps = {
   tone?: "light" | "dark"
 }
@@ -15,10 +20,11 @@ export default function ContactDetails({ tone = "light" }: ContactDetailsProps) 
   }`
 
   return (
-    <dl className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-4 gap-y-4 text-[17px] sm:grid-cols-[100px_minmax(0,1fr)]">
+    // Below 360px each label sits above its value so phone and email never break mid-word.
+    <dl className="grid grid-cols-1 gap-x-4 gap-y-1 text-[17px] [&>dd]:mb-3 min-[360px]:grid-cols-[88px_minmax(0,1fr)] min-[360px]:gap-y-4 min-[360px]:[&>dd]:mb-0 sm:grid-cols-[100px_minmax(0,1fr)]">
       <dt className={termClass}>Call</dt>
       <dd>
-        <a href={site.phone.href} className={linkClass}>
+        <a href={site.phone.href} className={`${linkClass} whitespace-nowrap`}>
           {site.phone.display}
         </a>
       </dd>
@@ -33,14 +39,16 @@ export default function ContactDetails({ tone = "light" }: ContactDetailsProps) 
       <dt className={termClass}>Office</dt>
       <dd>
         <address className="not-italic leading-normal">
-          {address.street}
+          {keepTogether(address.street)}
           <br />
           {address.city}, {address.region} {address.postalCode}
         </address>
       </dd>
 
       <dt className={termClass}>Hours</dt>
-      <dd>{site.hours.full}</dd>
+      <dd>
+        {keepTogether(site.hours.full)}
+      </dd>
     </dl>
   )
 }
