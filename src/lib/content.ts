@@ -12,6 +12,10 @@ export type Service = {
   // Tagline from chkconstruction.com.
   tagline: string
   summary: string
+  // Longer description for the Services page.
+  intro: string
+  // TODO(client): confirm each list. Items are based on CHK's job photos and blog topics.
+  typicalWork: string[]
   // No photo yet means the card shows a drawn illustration instead.
   photo?: Photo
 }
@@ -22,6 +26,9 @@ export const services: Service[] = [
     title: "Facade Restoration",
     tagline: "Enhancing and protecting your building's exterior",
     summary: "Brick, stone and masonry repair that brings older exteriors back to sound condition.",
+    intro:
+      "Weather, age and city air wear down brick, stone and masonry. We repair and restore exteriors so they look right, stay watertight and keep the people below safe.",
+    typicalWork: ["Brick and masonry repair", "Exterior wall coatings", "Fire escape repair", "Suspended scaffold work"],
     photo: {
       src: "/images/projects/courtyard-brick-repair.jpg",
       alt: "Two CHK workers on a suspended scaffold repairing a brick courtyard wall",
@@ -32,6 +39,9 @@ export const services: Service[] = [
     title: "Roofing & Waterproofing",
     tagline: "Protection you can count on",
     summary: "Roof repair, replacement and coatings that keep water out of roofs, walls and foundations.",
+    intro:
+      "A small leak today is a ceiling, a wall or a foundation tomorrow. We find where water is getting in and stop it, from flat roof coatings to full replacements.",
+    typicalWork: ["Roof repair and replacement", "Flat roof coatings", "Leak investigation", "Wall and foundation waterproofing"],
     photo: {
       src: "/images/projects/flat-roof-coating.jpg",
       alt: "Freshly coated flat roof with neighboring city rooftops behind it",
@@ -42,6 +52,9 @@ export const services: Service[] = [
     title: "Concrete Work",
     tagline: "Strong foundations, stunning finishes",
     summary: "Foundations, slabs, sidewalks and steps, poured and finished to carry weight for decades.",
+    intro:
+      "Concrete carries everything else. We form, pour and finish it to take decades of weight, weather and foot traffic.",
+    typicalWork: ["Sidewalks and curbs", "Steps and stoops", "Slabs and foundations", "Structural concrete repair"],
     // TODO(client): no concrete job photo yet.
   },
   {
@@ -49,11 +62,30 @@ export const services: Service[] = [
     title: "Interior Remodeling",
     tagline: "Transforming spaces with precision and style",
     summary: "Floors, kitchens, baths and full renovations for homes, apartments and commercial spaces.",
+    intro:
+      "From one room to a full renovation, we plan the work, protect the space and finish it cleanly in homes, apartments and commercial spaces.",
+    typicalWork: ["Flooring repair and replacement", "Kitchens and bathrooms", "Full renovations", "Work in occupied buildings"],
     photo: {
       src: "/images/projects/floorboard-repair.jpg",
       alt: "Two CHK workers repairing original wood floorboards in an emptied room",
     },
   },
+]
+
+export type Sector = {
+  id: "house" | "commercial" | "apartment" | "tower" | "public" | "venue"
+  title: string
+  caption: string
+}
+
+// The six sectors listed on chkconstruction.com's Services page.
+export const sectors: Sector[] = [
+  { id: "house", title: "Family houses", caption: "Homes kept dry, sound and comfortable." },
+  { id: "commercial", title: "Commercial buildings", caption: "Storefronts and mixed-use buildings that stay open for business." },
+  { id: "apartment", title: "Apartment buildings", caption: "Multi-family buildings maintained for the people who live there." },
+  { id: "tower", title: "Offices and towers", caption: "Exterior and interior work, at any height." },
+  { id: "public", title: "Public buildings", caption: "Accessible, resilient spaces for the community." },
+  { id: "venue", title: "Sports and arts facilities", caption: "Venues built to welcome large audiences." },
 ]
 
 export type ProcessStep = {
