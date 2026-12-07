@@ -1,9 +1,7 @@
 import Image from "next/image"
+import type { ReactNode } from "react"
 
-type FramedImageProps = {
-  src: string
-  alt: string
-  sizes: string
+type FrameOptions = {
   // Tailwind aspect class for the photo, e.g. "aspect-[4/3]" or "aspect-square".
   aspect?: string
   // Which way the orange outline is offset.
@@ -11,11 +9,16 @@ type FramedImageProps = {
   className?: string
 }
 
-// A photo with an offset orange outline behind it, like a drafting mark.
+// Pass either a photo (src, alt, sizes) or your own content as children.
+type FramedImageProps = FrameOptions &
+  ({ src: string; alt: string; sizes: string; children?: never } | { children: ReactNode; src?: never; alt?: never; sizes?: never })
+
+// A photo (or drawing) with an offset orange outline behind it, like a drafting mark.
 export default function FramedImage({
   src,
   alt,
   sizes,
+  children,
   aspect = "aspect-[4/3]",
   frame = "right",
   className = "",
@@ -29,7 +32,7 @@ export default function FramedImage({
         }`}
       />
       <div className={`relative overflow-hidden ${aspect}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+        {src ? <Image src={src} alt={alt ?? ""} fill sizes={sizes} className="object-cover" /> : children}
       </div>
     </div>
   )
