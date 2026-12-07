@@ -6,6 +6,7 @@ import ContactDetails from "@/lib/components/contact-details"
 import EstimateForm from "@/lib/components/estimate-form"
 import FramedImage from "@/lib/components/framed-image"
 import ElevationHero from "@/lib/components/home/elevation-hero"
+import Reviews from "@/lib/components/home/reviews"
 import ProcessSteps from "@/lib/components/process-steps"
 import Reveal from "@/lib/components/reveal"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
@@ -156,6 +157,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <Reviews />
 
       {/* Blog */}
       <section id="notes" className="bg-paper py-20 md:py-24">

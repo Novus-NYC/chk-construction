@@ -245,3 +245,90 @@ export function formatPostDate(isoDate: string) {
     year: "numeric",
   })
 }
+
+export type Rating = {
+  platform: "Google" | "HomeAdvisor" | "Thumbtack"
+  // Average out of 5.
+  score: number
+  count: number
+}
+
+// Overall ratings on each review platform, as of December 2026.
+// TODO(client): update these numbers before launch and whenever they change.
+export const ratings: Rating[] = [
+  { platform: "Google", score: 5, count: 18 },
+  { platform: "HomeAdvisor", score: 4.8, count: 25 },
+  { platform: "Thumbtack", score: 5, count: 14 },
+]
+
+export const totalReviewCount = ratings.reduce((sum, rating) => sum + rating.count, 0)
+
+// "5.0", "4.8"
+export function formatScore(score: number) {
+  return score.toFixed(1)
+}
+
+export type Review = {
+  // First name and last initial, as HomeAdvisor shows them. Google usernames kept as written.
+  name: string
+  quote: string
+  // What CHK did, from the review itself or the platform's job category.
+  job?: string
+  source: "Google" | "HomeAdvisor"
+}
+
+// Real customer reviews from CHK's Google Business profile and HomeAdvisor page (copied December 2026).
+// Quotes are the reviewers' own words. Longer ones are trimmed to whole sentences.
+// Only edits: Fernando's em dash became a period (site style) and a stray space
+// before a comma in Adnan's was removed.
+// Every review below is 5 stars. Left out: one Google review that only says "Good job".
+// TODO(client): send links to the Google and HomeAdvisor profiles so we can link to them.
+export const featuredReview: Review = {
+  name: "Fernando V.",
+  quote:
+    "Had a leak in my roof that just wouldn't go away. Herman's team came through and finally got it done right. They found the source fast, fixed it properly, and fully waterproofed the area. We've had some heavy rain since, and not a single issue. Reliable, professional, and solid work. Highly recommend!",
+  job: "Roof leak and waterproofing",
+  source: "Google",
+}
+
+export const reviews: Review[] = [
+  {
+    name: "Jarret S.",
+    quote:
+      "They inspected the roof, found the source of the leak, and repaired it properly instead of doing a quick patch. After multiple heavy rains, the leak is completely gone.",
+    job: "Roof leak repair",
+    source: "Google",
+  },
+  {
+    name: "Squash",
+    quote:
+      "Got a roof replaced at our home on the upper west side. They did a great job. Will be using them again for our facade cracks!",
+    job: "Roof replacement",
+    source: "Google",
+  },
+  {
+    name: "Suraj K.",
+    quote:
+      "Got our roof replaced recently and they did an incredible job to make sure everything was done perfectly. Will continue using them",
+    job: "Commercial flat roof",
+    source: "HomeAdvisor",
+  },
+  {
+    name: "Mugheer B.",
+    quote: "Hired them to replace flooring of my home, did an amazing job with it and efficiently as well.",
+    job: "Flooring replacement",
+    source: "Google",
+  },
+  {
+    name: "Haron S.",
+    quote:
+      "The service they provided was super clean and fast. They offered me the best price. The workers were very professional and experienced.",
+    job: "Roofing",
+    source: "HomeAdvisor",
+  },
+  {
+    name: "Adnan S.",
+    quote: "All the work was completed on time, with very good workmanship.",
+    source: "HomeAdvisor",
+  },
+]
