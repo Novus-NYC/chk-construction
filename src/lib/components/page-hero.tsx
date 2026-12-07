@@ -21,7 +21,7 @@ export default function PageHero({ page, title, lead, sheet }: PageHeroProps) {
           <ol className="flex items-center gap-3 font-display text-xs font-bold uppercase tracking-[0.18em] sm:tracking-label">
             <li className="flex items-center gap-3">
               <RoofMark />
-              <Link href="/" className="transition-colors hover:text-amber">
+              <Link href="/" className="-my-2 inline-block py-2 transition-colors hover:text-amber">
                 Home
               </Link>
             </li>

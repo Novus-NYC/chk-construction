@@ -67,7 +67,7 @@ export default function Footer() {
               <li>{site.hours.full}</li>
               <li className="mt-1 flex gap-5">
                 {site.social.map((social) => (
-                  <a key={social.href} href={social.href} target="_blank" rel="noreferrer" className={linkClass}>
+                  <a key={social.href} href={social.href} target="_blank" rel="noreferrer" className={`${linkClass} inline-block py-1.5`}>
                     {social.label}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
@@ -90,7 +90,7 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name} All rights reserved.
           </p>
-          <a href={novusCredit.href} target="_blank" rel="noreferrer" className="transition-colors hover:text-amber hover:underline">
+          <a href={novusCredit.href} target="_blank" rel="noreferrer" className="-my-1.5 self-start py-1.5 transition-colors hover:text-amber hover:underline">
             {novusCredit.label}
           </a>
         </div>
