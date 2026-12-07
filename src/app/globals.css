@@ -45,10 +45,61 @@
   }
 }
 
-/* Reduced motion: no smooth scrolling, no transitions or animations. */
+/* Scroll reveal (see lib/components/reveal.tsx).
+   Content is only hidden when JavaScript is running (html.js), so it never
+   stays invisible if scripts fail. */
+.js [data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.js [data-reveal] {
+  transition:
+    opacity 600ms ease,
+    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Hero signature: the restored half of the building sweeps in once,
+   and the CHK roofline settles into place. */
+@keyframes restore-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes roof-settle {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.elevation-restored {
+  animation: restore-sweep 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms both;
+}
+
+.elevation-roof {
+  animation: roof-settle 600ms cubic-bezier(0.2, 0.7, 0.2, 1) 100ms both;
+}
+
+/* Reduced motion: no smooth scrolling, no transitions or animations,
+   and revealed content is shown immediately. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .js [data-reveal="hidden"] {
+    opacity: 1;
+    transform: none;
   }
 
   *,

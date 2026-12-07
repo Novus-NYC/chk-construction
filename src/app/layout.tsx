@@ -36,8 +36,11 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${montserrat.variable} ${archivo.variable}`}>
+    // suppressHydrationWarning: the inline script below adds the "js" class before React loads.
+    <html lang="en" className={`${montserrat.variable} ${archivo.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
+        {/* Marks that JavaScript is running so scroll reveals may start hidden. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-amber focus:px-4 focus:py-3 focus:font-display focus:font-bold focus:text-charcoal"
