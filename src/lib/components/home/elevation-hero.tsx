@@ -1,12 +1,15 @@
 import { Fragment } from "react"
 import ButtonLink from "@/lib/components/button-link"
 import { Eyebrow } from "@/lib/components/section-heading"
+import { formatScore, ratings } from "@/lib/content"
 import { site } from "@/lib/site"
 
-// Facts shown in the strip under the hero. All from site.ts.
+const google = ratings.find((rating) => rating.platform === "Google")!
+
+// Facts shown in the strip under the hero, from site.ts and content.ts.
 const facts = [
   { label: "Established", value: String(site.foundedYear) },
-  { label: "Experience", value: "25+ years" },
+  { label: "Google rating", value: `${formatScore(google.score)} stars, ${google.count} reviews` },
   { label: "Service area", value: site.serviceArea.short },
   { label: "Hours", value: site.hours.short },
 ]
