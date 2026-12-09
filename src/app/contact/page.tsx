@@ -1,12 +1,10 @@
 import type { Metadata } from "next"
 import ContactDetails from "@/lib/components/contact-details"
 import EstimateForm from "@/lib/components/estimate-form"
-import MapEmbed from "@/lib/components/map-embed"
 import PageHero from "@/lib/components/page-hero"
 import { Placeholder } from "@/lib/components/placeholder"
 import Reveal from "@/lib/components/reveal"
-import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
-import SocialLinks from "@/lib/components/social-links"
+import SectionHeading from "@/lib/components/section-heading"
 import { services } from "@/lib/content"
 import { clientFacts, showDrafts } from "@/lib/drafts"
 import { pageMetadata } from "@/lib/metadata"
@@ -59,21 +57,10 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         <h2 id="request-estimate" className="sr-only">
           Request an estimate
         </h2>
-        {/* The form gets the full width (three columns on desktop) so it stays short;
-            direct contact details and the map sit in a row below it. */}
         <div className="container">
-          <EstimateForm variant="full" defaultService={preselected} />
-
-          <aside aria-labelledby="reach-us" className="mt-10 grid items-start gap-6 lg:mt-12 lg:grid-cols-2 lg:gap-8">
-            <div className="bg-charcoal px-6 py-8 text-white sm:px-9 sm:py-10">
-              <Eyebrow tone="dark" className="mb-6">
-                <span id="reach-us">Reach us directly</span>
-              </Eyebrow>
-              <ContactDetails tone="dark" />
-              <SocialLinks labeled className="mt-6 border-t border-steel-700 pt-5" />
-            </div>
-            <MapEmbed className="aspect-[4/3] lg:aspect-auto lg:h-[340px]" />
-          </aside>
+          {/* Direct details first, in one short row, for people who would rather call. */}
+          <ContactDetails />
+          <EstimateForm defaultService={preselected} />
         </div>
       </section>
 

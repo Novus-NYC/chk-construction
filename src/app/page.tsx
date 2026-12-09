@@ -1,9 +1,7 @@
 import Link from "next/link"
 import ButtonLink from "@/lib/components/button-link"
-import ContactDetails from "@/lib/components/contact-details"
 import EstimateForm from "@/lib/components/estimate-form"
 import FramedImage from "@/lib/components/framed-image"
-import MapEmbed from "@/lib/components/map-embed"
 import ElevationHero from "@/lib/components/home/elevation-hero"
 import ProjectLog from "@/lib/components/home/project-log"
 import Reviews from "@/lib/components/home/reviews"
@@ -11,7 +9,6 @@ import ProcessSteps from "@/lib/components/process-steps"
 import Reveal from "@/lib/components/reveal"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
 import ServiceDrawing from "@/lib/components/service-drawing"
-import ViolationsCallout from "@/lib/components/violations-callout"
 import { services } from "@/lib/content"
 import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
@@ -84,10 +81,6 @@ export default function HomePage() {
           <ButtonLink href="/services" variant="text" className="mt-6">
             All services →
           </ButtonLink>
-
-          <Reveal>
-            <ViolationsCallout className="mt-8" />
-          </Reveal>
         </div>
       </section>
 
@@ -131,18 +124,18 @@ export default function HomePage() {
 
       <Reviews />
 
-      {/* Estimate */}
+      {/* Estimate: the same form as the Contact page. Phone and address live in the footer just below. */}
       <section id="estimate" className="bg-grid-light border-t border-steel-200 py-20 md:py-28">
-        <div className="container grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div>
-            <Eyebrow className="mb-4">Start a job</Eyebrow>
-            <h2 className="font-display text-h2 font-extrabold uppercase">Tell us about the building.</h2>
-            <p className="mb-10 mt-6 max-w-[440px] text-lg leading-relaxed text-steel-600">
-              Send the address and what&apos;s going on. We&apos;ll get back to you to set up a site visit and an
+        <div className="container">
+          <div className="mb-10 grid gap-6 lg:mb-12 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <div>
+              <Eyebrow className="mb-4">Start a job</Eyebrow>
+              <h2 className="font-display text-h2 font-extrabold uppercase">Tell us about the building.</h2>
+            </div>
+            <p className="max-w-[480px] text-lg leading-relaxed text-steel-600">
+              Send the address and what&apos;s going on. We&apos;ll call you back to set up a site visit and an
               estimate.
             </p>
-            <ContactDetails />
-            <MapEmbed className="mt-10 aspect-[4/3] lg:aspect-[16/10]" />
           </div>
           <Reveal>
             <EstimateForm />

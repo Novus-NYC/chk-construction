@@ -5,50 +5,51 @@ function keepTogether(text: string) {
   return text.replace(/ (AM|PM|#)/g, " $1")
 }
 
-type ContactDetailsProps = {
-  tone?: "light" | "dark"
-}
+const termClass = "font-display text-xs font-bold uppercase tracking-label text-steel-300"
+const linkClass = "font-semibold underline decoration-steel-500 underline-offset-4 transition-colors hover:text-amber hover:decoration-amber"
 
-// Call / Email / Office / Hours list used on the homepage and Contact page.
-export default function ContactDetails({ tone = "light" }: ContactDetailsProps) {
+// Call / Email / Office / Hours as one row on a charcoal strip (Contact page, above the form).
+// Stacks to two columns on tablets and one on phones.
+export default function ContactDetails() {
   const { address } = site
-  const termClass = `pt-1 font-display text-xs font-bold uppercase tracking-label ${
-    tone === "dark" ? "text-steel-300" : "text-steel-600"
-  }`
-  const linkClass = `font-semibold underline-offset-4 transition-colors hover:underline ${
-    tone === "dark" ? "hover:text-amber" : "hover:text-orange-deep"
-  }`
 
   return (
-    // Below 360px each label sits above its value so phone and email never break mid-word.
-    <dl className="grid grid-cols-1 gap-x-4 gap-y-1 text-[17px] [&>dd]:mb-3 min-[360px]:grid-cols-[88px_minmax(0,1fr)] min-[360px]:gap-y-4 min-[360px]:[&>dd]:mb-0 sm:grid-cols-[100px_minmax(0,1fr)]">
-      <dt className={termClass}>Call</dt>
-      <dd>
-        <a href={site.phone.href} className={`${linkClass} whitespace-nowrap`}>
-          {site.phone.display}
-        </a>
-      </dd>
+    <dl className="mb-8 grid gap-x-8 gap-y-4 bg-charcoal px-6 py-6 sm:gap-y-6 sm:py-7 lg:mb-10 text-[17px] text-white sm:grid-cols-2 sm:px-10 lg:grid-cols-[auto_auto_auto_auto] lg:justify-between">
+      <div>
+        <dt className={termClass}>Call</dt>
+        <dd className="mt-1.5">
+          <a href={site.phone.href} className={`${linkClass} whitespace-nowrap`}>
+            {site.phone.display}
+          </a>
+        </dd>
+      </div>
 
-      <dt className={termClass}>Email</dt>
-      <dd className="break-words">
-        <a href={`mailto:${site.email}`} className={linkClass}>
-          {site.email}
-        </a>
-      </dd>
+      <div className="min-w-0">
+        <dt className={termClass}>Email</dt>
+        <dd className="mt-1.5 break-words">
+          <a href={`mailto:${site.email}`} className={linkClass}>
+            {site.email}
+          </a>
+        </dd>
+      </div>
 
-      <dt className={termClass}>Office</dt>
-      <dd>
-        <address className="not-italic leading-normal">
-          {keepTogether(address.street)}
-          <br />
-          {address.city}, {address.region} {address.postalCode}
-        </address>
-      </dd>
+      <div>
+        <dt className={termClass}>Office</dt>
+        <dd className="mt-1.5">
+          {/* Tapping the address opens CHK's Google Maps listing. */}
+          <address className="not-italic leading-normal">
+            <a href={site.mapsHref} target="_blank" rel="noreferrer" className={linkClass}>
+              {keepTogether(address.street)}, {address.city}
+              <span className="sr-only"> (opens Google Maps in a new tab)</span>
+            </a>
+          </address>
+        </dd>
+      </div>
 
-      <dt className={termClass}>Hours</dt>
-      <dd>
-        {keepTogether(site.hours.full)}
-      </dd>
+      <div>
+        <dt className={termClass}>Hours</dt>
+        <dd className="mt-1.5">{keepTogether(site.hours.full)}</dd>
+      </div>
     </dl>
   )
 }

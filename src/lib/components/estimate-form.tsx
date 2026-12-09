@@ -6,11 +6,8 @@ import { services } from "@/lib/content"
 import { clientFacts, showDrafts } from "@/lib/drafts"
 import { site } from "@/lib/site"
 
-type Variant = "compact" | "full"
-
+// The same form on the homepage and the Contact page, so the two never drift apart.
 type EstimateFormProps = {
-  // "compact" on the homepage; "full" on the Contact page adds property type and photos.
-  variant?: Variant
   // Preselects a service, e.g. when arriving from a Services page button.
   defaultService?: string
 }
@@ -28,7 +25,6 @@ const propertyTypes = [
   "Other",
 ]
 
-// "Violation" is left out of the urgent option until CHK confirms they do violation work.
 const timelines = ["Planning ahead", "In the next few weeks", "Urgent (leak or emergency)"]
 
 function validate(data: FormData): Errors {
@@ -95,10 +91,9 @@ function Field({ name, label, required, hint, error, className = "", children }:
 }
 
 // A numbered group of fields, e.g. "1 About you".
-// "wide" (Contact page) lays fields out in three columns on large screens.
-function Group({ step, title, wide, children }: { step: number; title: string; wide: boolean; children: ReactNode }) {
+function Group({ step, title, children }: { step: number; title: string; children: ReactNode }) {
   return (
-    <fieldset className={`grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 ${wide ? "lg:grid-cols-3" : ""}`}>
+    <fieldset className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
       <legend className="mb-5 flex w-full items-center gap-3 border-b border-steel-200 pb-3 font-display text-lg font-extrabold uppercase">
         <span className="grid h-8 w-8 shrink-0 place-items-center bg-orange text-sm text-charcoal">{step}</span>
         {title}
@@ -110,11 +105,10 @@ function Group({ step, title, wide, children }: { step: number; title: string; w
 
 // Estimate request form. DRAFT: not connected to email yet. It validates the
 // fields and then tells the visitor to call or email instead.
-export default function EstimateForm({ variant = "compact", defaultService }: EstimateFormProps) {
+export default function EstimateForm({ defaultService }: EstimateFormProps) {
   const [errors, setErrors] = useState<Errors>({})
   const [notConnected, setNotConnected] = useState(false)
   const [photoCount, setPhotoCount] = useState(0)
-  const full = variant === "full"
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -166,7 +160,7 @@ export default function EstimateForm({ variant = "compact", defaultService }: Es
           <input id="estimate-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
-        <Group step={1} title="About you" wide={full}>
+        <Group step={1} title="About you">
           <Field name="name" label="Name" required error={errors.name}>
             {(p) => (
               <input id={p.id} name="name" required type="text" autoComplete="name" aria-required="true" aria-invalid={p.invalid} aria-describedby={p.describedBy} className={inputClass} />
@@ -179,21 +173,21 @@ export default function EstimateForm({ variant = "compact", defaultService }: Es
             )}
           </Field>
 
-          <Field name="email" label="Email" error={errors.email} className={full ? "sm:col-span-2 lg:col-span-1" : "sm:col-span-2"}>
+          <Field name="email" label="Email" error={errors.email} className="sm:col-span-2 lg:col-span-1">
             {(p) => (
               <input id={p.id} name="email" type="email" autoComplete="email" aria-invalid={p.invalid} aria-describedby={p.describedBy} className={inputClass} />
             )}
           </Field>
         </Group>
 
-        <Group step={2} title="About the building" wide={full}>
-          <Field name="address" label="Property address" required error={errors.address} className={full ? "sm:col-span-2 lg:col-span-1" : "sm:col-span-2"}>
+        <Group step={2} title="About the building">
+          <Field name="address" label="Property address" required error={errors.address} className="sm:col-span-2 lg:col-span-1">
             {(p) => (
               <input id={p.id} name="address" required type="text" autoComplete="street-address" aria-required="true" aria-invalid={p.invalid} aria-describedby={p.describedBy} className={inputClass} />
             )}
           </Field>
 
-          <Field name="service" label="Service" className={full ? "" : "sm:col-span-2"}>
+          <Field name="service" label="Service">
             {(p) => (
               <select id={p.id} name="service" defaultValue={defaultService ?? ""} className={inputClass}>
                 <option value="">Choose a service</option>
@@ -205,8 +199,7 @@ export default function EstimateForm({ variant = "compact", defaultService }: Es
             )}
           </Field>
 
-          {full && (
-            <Field name="property-type" label="Property type">
+          <Field name="property-type" label="Property type">
               {(p) => (
                 <select id={p.id} name="property-type" defaultValue="" className={inputClass}>
                   <option value="">Choose one</option>
@@ -216,9 +209,8 @@ export default function EstimateForm({ variant = "compact", defaultService }: Es
                 </select>
               )}
             </Field>
-          )}
 
-          <fieldset className={full ? "sm:col-span-2 lg:col-span-3" : "sm:col-span-2"}>
+          <fieldset className="sm:col-span-2 lg:col-span-3">
             <legend className={labelClass}>How soon?</legend>
             <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
               {timelines.map((timeline, index) => (
@@ -243,13 +235,12 @@ export default function EstimateForm({ variant = "compact", defaultService }: Es
             name="message"
             label="What's going on?"
             hint="For example: cracked bricks on the front, a roof leak over the top floor."
-            className={full ? "sm:col-span-2 lg:col-span-2" : "sm:col-span-2"}
+            className="sm:col-span-2 lg:col-span-2"
           >
             {(p) => <textarea id={p.id} name="message" rows={4} aria-describedby={p.describedBy} className={`${inputClass} resize-y`} />}
           </Field>
 
-          {full && (
-            <div className="flex flex-col sm:col-span-2 lg:col-span-1">
+          <div className="flex flex-col sm:col-span-2 lg:col-span-1">
               <p className={labelClass} id="estimate-photos-label">
                 Photos <span className="font-body text-sm font-normal normal-case tracking-normal text-steel-600">(optional)</span>
               </p>
@@ -277,7 +268,6 @@ export default function EstimateForm({ variant = "compact", defaultService }: Es
                 />
               </label>
             </div>
-          )}
         </Group>
 
         <div className="flex flex-col gap-5 border-t border-steel-200 pt-8 sm:flex-row sm:items-center sm:justify-between">

@@ -8,7 +8,6 @@ import RoofMark from "@/lib/components/roof-mark"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
 import ServiceDrawing from "@/lib/components/service-drawing"
 import SectorSkyline from "@/lib/components/services/sector-skyline"
-import ViolationsCallout, { showViolationsCallout } from "@/lib/components/violations-callout"
 import { projectPhotos, services } from "@/lib/content"
 import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
@@ -107,17 +106,6 @@ export default function ServicesPage() {
           </section>
         )
       })}
-
-      {/* Compliance work (hidden until CHK confirms, see drafts.ts) */}
-      {showViolationsCallout && (
-        <section aria-label="Violations and facade inspections" className="bg-white pb-20 md:pb-28">
-          <div className="container">
-            <Reveal>
-              <ViolationsCallout />
-            </Reveal>
-          </div>
-        </section>
-      )}
 
       {/* Who we build for */}
       <section className="bg-grid-light border-t border-steel-200 py-20 md:py-28">
