@@ -1,10 +1,14 @@
 import type { Metadata } from "next"
 import ContactDetails from "@/lib/components/contact-details"
 import EstimateForm from "@/lib/components/estimate-form"
+import MapEmbed from "@/lib/components/map-embed"
 import PageHero from "@/lib/components/page-hero"
+import { Placeholder } from "@/lib/components/placeholder"
 import Reveal from "@/lib/components/reveal"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
+import SocialLinks from "@/lib/components/social-links"
 import { services } from "@/lib/content"
+import { clientFacts, showDrafts } from "@/lib/drafts"
 import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
@@ -15,7 +19,20 @@ export const metadata: Metadata = pageMetadata({
 })
 
 const nextSteps = [
-  { title: "We call you back", body: "We listen to what's going on and ask a few questions about the building." },
+  {
+    title: "We call you back",
+    // Callback time from drafts.ts; without it the step makes no time promise.
+    body: (
+      <>
+        {clientFacts.callbackTime ? `Within ${clientFacts.callbackTime}. ` : showDrafts && (
+          <>
+            Within <Placeholder>1 business day</Placeholder>.{" "}
+          </>
+        )}
+        We listen to what&apos;s going on and ask a few questions about the building.
+      </>
+    ),
+  },
   { title: "We visit the site", body: "We look at the work in person, so the plan fits the real conditions." },
   { title: "You get an estimate", body: "A clear scope, price and schedule. Then we build." },
 ]
@@ -42,48 +59,20 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         <h2 id="request-estimate" className="sr-only">
           Request an estimate
         </h2>
-        <div className="container grid items-start gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12">
+        {/* The form gets the full width (three columns on desktop) so it stays short;
+            direct contact details and the map sit in a row below it. */}
+        <div className="container">
           <EstimateForm variant="full" defaultService={preselected} />
 
-          <aside aria-labelledby="reach-us" className="grid gap-6">
+          <aside aria-labelledby="reach-us" className="mt-10 grid items-start gap-6 lg:mt-12 lg:grid-cols-2 lg:gap-8">
             <div className="bg-charcoal px-6 py-8 text-white sm:px-9 sm:py-10">
               <Eyebrow tone="dark" className="mb-6">
                 <span id="reach-us">Reach us directly</span>
               </Eyebrow>
               <ContactDetails tone="dark" />
-              <div className="mt-6 flex gap-6 border-t border-steel-700 pt-5">
-                {site.social.map((social) => (
-                  <a
-                    key={social.href}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-semibold underline underline-offset-4 transition-colors hover:text-amber"
-                  >
-                    {social.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                ))}
-              </div>
+              <SocialLinks labeled className="mt-6 border-t border-steel-700 pt-5" />
             </div>
-
-            <div className="relative aspect-[4/3] bg-steel-200">
-              <iframe
-                title={`Map showing ${site.name} at ${site.address.street}, ${site.address.city}`}
-                src={site.mapsEmbedSrc}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 h-full w-full border-0"
-              />
-            </div>
-            <a
-              href={site.mapsHref}
-              target="_blank"
-              rel="noreferrer"
-              className="-my-1 justify-self-start py-2 font-display text-sm font-bold uppercase tracking-[0.06em] underline decoration-orange decoration-2 underline-offset-[6px] transition-colors hover:text-orange-deep"
-            >
-              Open in Google Maps →<span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            <MapEmbed className="aspect-[4/3] lg:aspect-auto lg:h-[340px]" />
           </aside>
         </div>
       </section>
@@ -95,7 +84,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
             {nextSteps.map((step, index) => (
               <li key={step.title}>
-                <Reveal delay={index * 100} className="border-t-2 border-orange pt-5">
+                <Reveal delay={index * 60} className="border-t-2 border-orange pt-5">
                   <span className="font-display text-sm font-extrabold text-orange-deep">{index + 1}</span>
                   <h3 className="mt-2 font-display text-xl font-extrabold uppercase">{step.title}</h3>
                   <p className="mt-2 text-lg leading-relaxed text-steel-600">{step.body}</p>

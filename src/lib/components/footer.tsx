@@ -1,12 +1,17 @@
 import Link from "next/link"
 import Logo from "@/lib/components/logo"
-import NewsletterForm from "@/lib/components/newsletter-form"
+import ButtonLink from "@/lib/components/button-link"
+import { Placeholder } from "@/lib/components/placeholder"
+import SocialLinks from "@/lib/components/social-links"
+import { clientFacts, showDrafts } from "@/lib/drafts"
 import { navLinks, novusCredit, site } from "@/lib/site"
 
 const headingClass = "mb-5 font-display text-xs font-bold uppercase tracking-label text-steel-300"
 const linkClass = "text-steel-100 transition-colors hover:text-amber hover:underline"
 
-// Site footer: brand block, page links, contact details, newsletter and credits.
+// Column titles are <p>, not headings: they're small labels, and headings here
+// would break the page's heading order for screen readers.
+// Site footer: brand block, page links, contact details, an estimate prompt and credits.
 export default function Footer() {
   const { address } = site
 
@@ -22,20 +27,20 @@ export default function Footer() {
               <Logo className="h-20 w-auto md:h-24" />
             </Link>
             <p className="mt-5 text-lg italic text-steel-100">{site.tagline}</p>
-            <p className="mt-5 inline-block rounded-full border-[1.5px] border-amber px-3 py-2 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-amber sm:px-4 sm:tracking-[0.16em]">
+            <p className="mt-5 inline-block rounded-full border-[1.5px] border-amber px-3 py-2 font-display text-xs font-bold uppercase tracking-[0.12em] text-amber sm:px-4 sm:tracking-[0.16em]">
               Serving {site.serviceArea.short} since {site.foundedYear}
             </p>
           </div>
 
           {/* Page links */}
           <nav aria-labelledby="footer-explore">
-            <h2 id="footer-explore" className={headingClass}>
+            <p id="footer-explore" className={headingClass}>
               Explore
-            </h2>
-            <ul className="grid gap-3">
+            </p>
+            <ul className="grid grid-cols-2 gap-x-6 sm:grid-cols-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>
+                  <Link href={link.href} className={`${linkClass} inline-block py-1.5`}>
                     {link.label}
                   </Link>
                 </li>
@@ -45,7 +50,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h2 className={headingClass}>Contact</h2>
+            <p className={headingClass}>Contact</p>
             <ul className="grid gap-3 leading-snug text-steel-100">
               <li>
                 <a href={site.phone.href} className={linkClass}>
@@ -65,24 +70,26 @@ export default function Footer() {
                 </address>
               </li>
               <li>{site.hours.full}</li>
-              <li className="mt-1 flex gap-5">
-                {site.social.map((social) => (
-                  <a key={social.href} href={social.href} target="_blank" rel="noreferrer" className={`${linkClass} inline-block py-1.5`}>
-                    {social.label}
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                ))}
+              <li className="mt-2">
+                <SocialLinks labeled />
               </li>
             </ul>
           </div>
 
-          {/* Newsletter */}
+          {/* Start a job */}
           <div>
-            <h2 className={headingClass}>Newsletter</h2>
-            <p className="mb-4 text-[15px] leading-normal text-steel-100">
-              Building tips, NYC compliance updates and recent jobs from the CHK crew.
+            <p className={headingClass}>Start a job</p>
+            <p className="mb-6 text-[15px] leading-normal text-steel-100">
+              Tell us about the building and we&apos;ll set up a site visit and an estimate.
             </p>
-            <NewsletterForm />
+            <ButtonLink href={site.estimateHref}>Get an estimate</ButtonLink>
+            {/* License line: real number, a draft placeholder, or hidden (see drafts.ts). */}
+            {(clientFacts.licenseNumber || showDrafts) && (
+              <p className="mt-8 border-t border-steel-700 pt-5 text-[15px] leading-normal text-steel-100">
+                <span className="block font-display text-xs font-bold uppercase tracking-label text-amber">Licensed &amp; insured</span>
+                NYC DOB license #{clientFacts.licenseNumber ?? <Placeholder>number</Placeholder>}
+              </p>
+            )}
           </div>
         </div>
 

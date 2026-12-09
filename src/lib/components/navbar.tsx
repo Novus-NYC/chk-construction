@@ -102,7 +102,7 @@ export default function Navbar() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-3 sm:gap-5">
+        <div className="flex items-center gap-2 sm:gap-5">
           <a
             href={site.phone.href}
             className="hidden font-semibold transition-colors hover:text-amber xl:inline"
@@ -114,7 +114,7 @@ export default function Navbar() {
           <a
             href={site.phone.href}
             aria-label={`Call ${site.phone.display}`}
-            className="grid h-12 w-12 place-items-center border border-steel-700 transition-colors hover:border-amber hover:text-amber lg:hidden"
+            className="hidden h-12 w-12 place-items-center border border-steel-700 transition-colors hover:border-amber hover:text-amber min-[360px]:grid lg:hidden"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
@@ -127,9 +127,10 @@ export default function Navbar() {
           <Link
             href={site.estimateHref}
             onClick={closeMenu}
-            className="hidden rounded-sm bg-orange px-5 py-[15px] font-display text-sm font-bold uppercase tracking-[0.04em] text-charcoal transition-colors hover:bg-amber sm:inline-block"
+            className="inline-flex min-h-12 items-center whitespace-nowrap rounded-sm bg-orange px-3.5 font-display text-xs font-bold uppercase tracking-[0.04em] text-charcoal transition-colors hover:bg-amber sm:px-5 sm:text-sm"
           >
-            Get an estimate
+            {/* Narrow phones show "Estimate"; screen readers always hear the full label. */}
+            <span className="max-[419px]:sr-only">Get an&nbsp;</span>estimate
           </Link>
 
           {/* Menu toggle */}
@@ -195,16 +196,10 @@ export default function Navbar() {
           </ul>
 
           <div className="mt-auto pt-10">
-            <Link
-              href={site.estimateHref}
-              onClick={closeMenu}
-              className="block rounded-sm bg-orange px-6 py-[18px] text-center font-display font-bold uppercase tracking-[0.05em] text-charcoal transition-colors hover:bg-amber"
-            >
-              Get an estimate
-            </Link>
+            {/* The estimate button already sits in the bar above, so the menu only adds the full phone number. */}
             <a
               href={site.phone.href}
-              className="mt-3 block rounded-sm border-[1.5px] border-white px-6 py-[16.5px] text-center font-display font-bold uppercase tracking-[0.05em] transition-colors hover:border-amber hover:text-amber"
+              className="block rounded-sm border-[1.5px] border-white px-6 py-[16.5px] text-center font-display font-bold uppercase tracking-[0.05em] transition-colors hover:border-amber hover:text-amber"
             >
               Call {site.phone.display}
             </a>
