@@ -1,3 +1,5 @@
+import { site } from "@/lib/site"
+
 // Repeated content used across pages. Pages loop over these lists instead of
 // copying markup. Business facts (phone, address, hours) live in site.ts.
 
@@ -25,8 +27,16 @@ export const services: Service[] = [
     tagline: "Enhancing and protecting your building's exterior",
     summary: "Brick, stone and masonry repair that brings older exteriors back to sound condition.",
     intro:
-      "Weather, age and city air wear down brick, stone and masonry. We repair and restore exteriors so they look right, stay watertight and keep the people below safe.",
-    typicalWork: ["Brick and masonry repair", "Exterior wall coatings", "Fire escape repair", "Suspended scaffold work"],
+      "Weather, age and city air wear down brick, stone and masonry. We repair and restore exteriors so they look right, stay watertight and keep the people below safe. A restored facade also adds to the value of the property.",
+    // First four from CHK's facade flyer; the rest from their job photos.
+    typicalWork: [
+      "Cleaning and repairing exterior surfaces",
+      "Crack and damage restoration",
+      "Weatherproofing and waterproofing",
+      "Protective coatings for durability",
+      "Brick, masonry and fire escape repair",
+      "Suspended scaffold work",
+    ],
   },
   {
     id: "roofing",
@@ -277,6 +287,8 @@ export function formatPostDate(isoDate: string) {
 
 export type Rating = {
   platform: "Google" | "HomeAdvisor" | "Thumbtack"
+  // CHK's profile on that platform, where the reviews can be read.
+  href: string
   // Average out of 5.
   score: number
   count: number
@@ -285,9 +297,17 @@ export type Rating = {
 // Overall ratings on each review platform, as of December 2026.
 // TODO(client): update these numbers before launch and whenever they change.
 export const ratings: Rating[] = [
-  { platform: "Google", score: 5, count: 18 },
-  { platform: "HomeAdvisor", score: 4.8, count: 25 },
-  { platform: "Thumbtack", score: 5, count: 14 },
+  // Google: the Maps listing (business name search) shows the reviews. A search-results URL
+  // carries session codes and can break. TODO(client): ask for the share link from their
+  // Google Business Profile (it looks like https://g.page/r/...) and use that instead.
+  { platform: "Google", score: 5, count: 18, href: site.mapsHref },
+  { platform: "HomeAdvisor", score: 4.8, count: 25, href: "https://www.homeadvisor.com/rated.ChkConstruction.86642190.html" },
+  {
+    platform: "Thumbtack",
+    score: 5,
+    count: 14,
+    href: "https://www.thumbtack.com/ny/east-elmhurst/masonry-contractors/chk-construction-corp/service/528063459328786436",
+  },
 ]
 
 export const totalReviewCount = ratings.reduce((sum, rating) => sum + rating.count, 0)
@@ -311,7 +331,6 @@ export type Review = {
 // Only edits: Fernando's em dash became a period (site style) and a stray space
 // before a comma in Adnan's was removed.
 // Every review below is 5 stars. Left out: one Google review that only says "Good job".
-// TODO(client): send links to the Google and HomeAdvisor profiles so we can link to them.
 export const featuredReview: Review = {
   name: "Fernando V.",
   quote:

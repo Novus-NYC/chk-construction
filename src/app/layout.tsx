@@ -4,6 +4,7 @@ import "./globals.css"
 import Navbar from "@/lib/components/navbar"
 import Footer from "@/lib/components/footer"
 import { defaultTitle } from "@/lib/metadata"
+import { ratings } from "@/lib/content"
 import { site } from "@/lib/site"
 
 // Display face: bold, uppercase headlines and labels.
@@ -33,6 +34,39 @@ export const metadata: Metadata = {
   description: `Facade restoration, roofing and waterproofing, concrete work and interior remodeling across ${site.serviceArea.long} since ${site.foundedYear}.`,
 }
 
+// Business details for search engines (Google's local results and knowledge panel).
+// Built from site.ts so it never drifts from what the page shows.
+// No aggregateRating: Google ignores self-hosted review stars for local businesses.
+const businessSchema = {
+  "@context": "https://schema.org",
+  "@type": "GeneralContractor",
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  logo: `${site.url}/apple-icon.png`,
+  image: `${site.url}/images/og-image.jpg`,
+  telephone: site.phone.href.replace("tel:", ""),
+  email: site.email,
+  foundingDate: String(site.foundedYear),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postalCode,
+    addressCountry: "US",
+  },
+  areaServed: ["New York", "New Jersey", "Connecticut"],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "07:00",
+    closes: "20:00",
+  },
+  // Social profiles plus the review platforms, so Google links them to the same business.
+  sameAs: [...site.social.map((link) => link.href), ...ratings.filter((r) => r.platform !== "Google").map((r) => r.href)],
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -50,6 +84,10 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c") }}
+        />
         <Navbar />
         <main id="main" className="flex-1">
           {children}

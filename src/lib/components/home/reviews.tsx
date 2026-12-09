@@ -38,9 +38,21 @@ export default function Reviews() {
               {ratings.map((rating) => (
                 <div
                   key={rating.platform}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-b border-steel-600 py-4"
+                  className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-b border-steel-600 py-4"
                 >
-                  <dt className="font-display text-sm font-bold uppercase tracking-[0.08em]">{rating.platform}</dt>
+                  <dt className="font-display text-sm font-bold uppercase tracking-[0.08em]">
+                    {/* The link stretches over the whole row, so the row is one big tap target. */}
+                    <a
+                      href={rating.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="underline decoration-steel-500 underline-offset-4 transition-colors after:absolute after:inset-0 group-hover:text-amber group-hover:decoration-amber"
+                    >
+                      {rating.platform}
+                      <span aria-hidden="true"> ↗</span>
+                      <span className="sr-only"> reviews (opens in a new tab)</span>
+                    </a>
+                  </dt>
                   <dd className="row-span-2 font-display text-[2rem] font-extrabold leading-none">
                     {formatScore(rating.score)}
                   </dd>

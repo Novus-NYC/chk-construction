@@ -3,10 +3,11 @@
 import Image from "next/image"
 import { useState } from "react"
 import { PhotoPlaceholder } from "@/lib/components/placeholder"
+import type { BeforeAfterPair } from "@/lib/drafts"
 
 type BeforeAfterProps = {
   // Photo paths from drafts.ts. Without them, both sides show placeholders.
-  photos: { before: string; after: string } | null
+  photos: BeforeAfterPair | null
 }
 
 // Before/after comparison: drag the handle (or use arrow keys on the slider) to
@@ -15,11 +16,16 @@ export default function BeforeAfter({ photos }: BeforeAfterProps) {
   const [split, setSplit] = useState(50)
 
   return (
-    <div className="relative aspect-[4/3] select-none overflow-hidden bg-charcoal sm:aspect-[16/10]">
+    // Real photos are portrait phone shots, so they get a 4:5 frame that keeps the whole room in view.
+    <div
+      className={`relative select-none overflow-hidden bg-charcoal ${
+        photos ? "mx-auto aspect-[4/5] max-w-[540px]" : "aspect-[4/3] sm:aspect-[16/10]"
+      }`}
+    >
       {/* After (full width underneath) */}
       <div className="absolute inset-0">
         {photos ? (
-          <Image src={photos.after} alt="After: the finished work" fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
+          <Image src={photos.after} alt={photos.afterAlt} fill sizes="(min-width: 640px) 540px, 100vw" className="object-cover" />
         ) : (
           <PhotoPlaceholder label="After photo" note="Same angle as the before photo" align="end" className="bg-paper" />
         )}
@@ -27,7 +33,7 @@ export default function BeforeAfter({ photos }: BeforeAfterProps) {
       {/* Before (clipped to the left of the handle) */}
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
         {photos ? (
-          <Image src={photos.before} alt="Before: the building ahead of the work" fill sizes="(min-width: 1024px) 700px, 100vw" className="object-cover" />
+          <Image src={photos.before} alt={photos.beforeAlt} fill sizes="(min-width: 640px) 540px, 100vw" className="object-cover" />
         ) : (
           <PhotoPlaceholder label="Before photo" tone="dark" align="start" className="bg-charcoal" />
         )}
