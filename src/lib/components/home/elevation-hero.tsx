@@ -136,6 +136,15 @@ export default function ElevationHero() {
               See our projects
             </ButtonLink>
           </div>
+          <p className="mt-6 text-steel-100">
+            Or call{" "}
+            <a
+              href={site.phone.href}
+              className="-my-1 inline-block whitespace-nowrap py-1 font-semibold text-white underline decoration-orange decoration-2 underline-offset-4 transition-colors hover:text-amber"
+            >
+              {site.phone.display}
+            </a>
+          </p>
         </div>
 
         <figure>
