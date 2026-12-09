@@ -16,8 +16,6 @@ export type Service = {
   intro: string
   // TODO(client): confirm each list. Items are based on CHK's job photos and blog topics.
   typicalWork: string[]
-  // No photo yet means the card shows a drawn illustration instead.
-  photo?: Photo
 }
 
 export const services: Service[] = [
@@ -29,10 +27,6 @@ export const services: Service[] = [
     intro:
       "Weather, age and city air wear down brick, stone and masonry. We repair and restore exteriors so they look right, stay watertight and keep the people below safe.",
     typicalWork: ["Brick and masonry repair", "Exterior wall coatings", "Fire escape repair", "Suspended scaffold work"],
-    photo: {
-      src: "/images/projects/courtyard-brick-repair.jpg",
-      alt: "Two CHK workers on a suspended scaffold repairing a brick courtyard wall",
-    },
   },
   {
     id: "roofing",
@@ -42,10 +36,6 @@ export const services: Service[] = [
     intro:
       "A small leak today is a ceiling, a wall or a foundation tomorrow. We find where water is getting in and stop it, from flat roof coatings to full replacements.",
     typicalWork: ["Roof repair and replacement", "Flat roof coatings", "Leak investigation", "Wall and foundation waterproofing"],
-    photo: {
-      src: "/images/projects/flat-roof-coating.jpg",
-      alt: "Freshly coated flat roof with neighboring city rooftops behind it",
-    },
   },
   {
     id: "concrete",
@@ -55,7 +45,6 @@ export const services: Service[] = [
     intro:
       "Concrete carries everything else. We form, pour and finish it to take decades of weight, weather and foot traffic.",
     typicalWork: ["Sidewalks and curbs", "Steps and stoops", "Slabs and foundations", "Structural concrete repair"],
-    // TODO(client): no concrete job photo yet.
   },
   {
     id: "interior",
@@ -65,10 +54,6 @@ export const services: Service[] = [
     intro:
       "From one room to a full renovation, we plan the work, protect the space and finish it cleanly in homes, apartments and commercial spaces.",
     typicalWork: ["Flooring repair and replacement", "Kitchens and bathrooms", "Full renovations", "Work in occupied buildings"],
-    photo: {
-      src: "/images/projects/floorboard-repair.jpg",
-      alt: "Two CHK workers repairing original wood floorboards in an emptied room",
-    },
   },
 ]
 
@@ -112,15 +97,59 @@ export const processSteps: ProcessStep[] = [
 export type ProjectAddress = {
   address: string
   area: string
+  // Street-level photo of the building itself (not of CHK's work).
+  building: Photo
+  // Short description of the job. From the design reference: shown on the live
+  // site only once CHK confirms it (scopeConfirmed), see drafts.ts.
+  scope: string
+  scopeConfirmed?: boolean
+  // TODO(client): fill in per job. Missing details show placeholders in drafts and are hidden otherwise.
+  details?: { building: string; duration: string; result: string }
 }
 
 // Addresses listed under "Our Projects" on chkconstruction.com.
+// Building photos supplied December 2026, matched to addresses in the order they
+// were sent (71-11 is confirmed by the number on the awning).
+// TODO(client): confirm each photo, the scope lines, and whether we may use the
+// photos (they look like listing or Street View images, which may be copyrighted).
 export const projectLog: ProjectAddress[] = [
-  { address: "321 W 44th St", area: "Manhattan" },
-  { address: "71-11 Yellowstone Blvd", area: "Queens" },
-  { address: "104-24 71st Ave", area: "Queens" },
-  // TODO(client): confirm the house number and borough for Coronado Ct.
-  { address: "Coronado Ct", area: "New York" },
+  {
+    address: "321 W 44th St",
+    area: "Manhattan",
+    scope: "Courtyard facade repair",
+    building: {
+      src: "/images/buildings/321-w-44th-st.jpg",
+      alt: "Looking up at a tan brick loft building with large multi-pane windows",
+    },
+  },
+  {
+    address: "71-11 Yellowstone Blvd",
+    area: "Queens",
+    scope: "Facade restoration, 7 stories",
+    building: {
+      src: "/images/buildings/71-11-yellowstone-blvd.jpg",
+      alt: "Entrance of a red brick apartment building with a maroon awning marked 71-11",
+    },
+  },
+  {
+    address: "104-24 71st Ave",
+    area: "Queens",
+    scope: "Brick and fire escape work",
+    building: {
+      src: "/images/buildings/104-24-71st-ave.jpg",
+      alt: "Tudor-style brick and stone apartment building with an arched entrance and front garden",
+    },
+  },
+  {
+    // TODO(client): confirm the house number and borough for Coronado Ct.
+    address: "Coronado Ct",
+    area: "New York",
+    scope: "Exterior wall coating",
+    building: {
+      src: "/images/buildings/coronado-ct.jpg",
+      alt: "Looking up at two tall tan brick apartment towers",
+    },
+  },
 ]
 
 export type ProjectPhoto = Photo & {

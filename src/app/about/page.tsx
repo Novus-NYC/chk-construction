@@ -1,11 +1,15 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import type { ReactNode } from "react"
 import CtaBand from "@/lib/components/cta-band"
 import PageHero from "@/lib/components/page-hero"
+import { Placeholder, PhotoPlaceholder } from "@/lib/components/placeholder"
 import ProcessSteps from "@/lib/components/process-steps"
 import Reveal from "@/lib/components/reveal"
+import RoofMark from "@/lib/components/roof-mark"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
 import { projectPhotos } from "@/lib/content"
+import { clientFacts, showDrafts } from "@/lib/drafts"
 import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
@@ -28,10 +32,33 @@ const promises = [
   { title: "Built to last", body: "Durable materials and methods chosen for decades, not seasons." },
 ]
 
-// Three job photos for the strip, in a deliberate wide / narrow / narrow rhythm.
-const strip = ["seven-story-facade", "courtyard-brick-repair", "fire-escape-brick"].map(
+// Fallback for the wide slot when there's no team photo.
+const leadPhoto = projectPhotos.find((photo) => photo.src.includes("seven-story-facade"))!
+
+// A team photo slot (wide), then two job photos, in a wide / narrow / narrow rhythm.
+const strip = ["courtyard-brick-repair", "fire-escape-brick"].map(
   (name) => projectPhotos.find((photo) => photo.src.includes(name))!,
 )
+
+type Credential = { title: string; detail: ReactNode }
+
+// Credentials strip. Items with a missing fact show a placeholder in drafts and
+// are dropped otherwise (see drafts.ts).
+const credentials = ([
+  (clientFacts.licenseNumber || showDrafts) && {
+    title: "Licensed & insured",
+    detail: <>NYC DOB license #{clientFacts.licenseNumber ?? <Placeholder>number</Placeholder>}</>,
+  },
+  (clientFacts.jobsCompleted || showDrafts) && {
+    title: "Jobs completed",
+    detail: (
+      <>
+        {clientFacts.jobsCompleted ?? <Placeholder>XXX</Placeholder>}+ homes, apartment and commercial buildings
+      </>
+    ),
+  },
+  { title: `Based in ${site.address.city}, Queens`, detail: `Serving ${site.serviceArea.long}` },
+] as (Credential | false | null | "" | 0)[]).filter((item): item is Credential => Boolean(item))
 
 export default function AboutPage() {
   return (
@@ -64,7 +91,14 @@ export default function AboutPage() {
               {site.serviceArea.long}. One team handles facade restoration, roofing and waterproofing, concrete work and
               interior remodeling, so a single crew can see a building through from the outside in.
             </p>
-            {/* TODO(client): add two or three sentences from the owner about how CHK started. */}
+            {/* Owner story: real text, a draft placeholder, or hidden (see drafts.ts). */}
+            {(clientFacts.ownerStory || showDrafts) && (
+              <p className="mt-5 max-w-[640px] text-lg leading-relaxed text-steel-600">
+                {clientFacts.ownerStory ?? (
+                  <Placeholder wrap>Two or three sentences from the owner: how CHK started, who runs it, what they&apos;re proud of</Placeholder>
+                )}
+              </p>
+            )}
 
             <dl className="mt-10 grid gap-8 border-t-[1.5px] border-charcoal pt-8 sm:grid-cols-2">
               <div>
@@ -81,9 +115,25 @@ export default function AboutPage() {
 
         {/* Photo strip */}
         <div className="container mt-16 grid grid-cols-2 gap-3 md:mt-20 md:grid-cols-[1.3fr_1fr_1fr] md:gap-4">
+          {/* Team photo once CHK sends one; a placeholder while drafting; otherwise a job photo (see drafts.ts). */}
+          <Reveal className="col-span-2 md:col-span-1">
+            <div className="relative aspect-[4/3] md:aspect-auto md:h-[320px]">
+              {clientFacts.teamPhoto || !showDrafts ? (
+                <Image
+                  src={clientFacts.teamPhoto ?? leadPhoto.src}
+                  alt={clientFacts.teamPhoto ? "The CHK Construction crew together on a job site" : leadPhoto.alt}
+                  fill
+                  sizes="(min-width: 768px) 40vw, 100vw"
+                  className="object-cover"
+                />
+              ) : (
+                <PhotoPlaceholder label="Team photo" note="The CHK crew together on a job site" />
+              )}
+            </div>
+          </Reveal>
           {strip.map((photo, index) => (
-            <Reveal key={photo.src} delay={index * 100} className={index === 0 ? "col-span-2 md:col-span-1" : ""}>
-              <div className={`relative ${index === 0 ? "aspect-[4/3] md:aspect-auto md:h-[320px]" : "aspect-square md:aspect-auto md:h-[320px]"}`}>
+            <Reveal key={photo.src} delay={(index + 1) * 60}>
+              <div className="relative aspect-square md:aspect-auto md:h-[320px]">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
@@ -97,6 +147,22 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Credentials */}
+      {/* TODO(client): license number and number of jobs completed. */}
+      <section aria-label="Credentials" className="bg-charcoal text-white">
+        <ul className={`container grid divide-y divide-steel-700 sm:divide-x sm:divide-y-0 ${credentials.length === 3 ? "sm:grid-cols-3" : credentials.length === 2 ? "sm:grid-cols-2" : ""}`}>
+          {credentials.map((item) => (
+            <li key={item.title} className="flex gap-4 py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+              <RoofMark className="mt-1.5 h-3 w-[18px] shrink-0" />
+              <div>
+                <p className="font-display font-bold uppercase tracking-[0.04em]">{item.title}</p>
+                <p className="mt-1 text-[15px] text-steel-100">{item.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* Promises */}
       <section className="bg-white py-20 md:py-28">
         <div className="container">
@@ -104,7 +170,7 @@ export default function AboutPage() {
           <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {promises.map((promise, index) => (
               <li key={promise.title}>
-                <Reveal delay={index * 90} className="border-t-2 border-orange pt-5">
+                <Reveal delay={index * 60} className="border-t-2 border-orange pt-5">
                   <span className="font-display text-sm font-extrabold text-orange-deep">{index + 1}</span>
                   <h3 className="mt-2 font-display text-lg font-extrabold uppercase leading-snug">{promise.title}</h3>
                   <p className="mt-2 leading-relaxed text-steel-600">{promise.body}</p>

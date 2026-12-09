@@ -1,5 +1,7 @@
 import { Fragment } from "react"
 import ButtonLink from "@/lib/components/button-link"
+import { Placeholder } from "@/lib/components/placeholder"
+import { clientFacts, showDrafts } from "@/lib/drafts"
 import { Eyebrow } from "@/lib/components/section-heading"
 import { formatScore, ratings } from "@/lib/content"
 import { site } from "@/lib/site"
@@ -10,9 +12,23 @@ const google = ratings.find((rating) => rating.platform === "Google")!
 const facts = [
   { label: "Established", value: String(site.foundedYear) },
   { label: "Google rating", value: `${formatScore(google.score)} stars, ${google.count} reviews` },
-  { label: "Service area", value: site.serviceArea.short },
   { label: "Hours", value: site.hours.short },
 ]
+
+// Third fact: the license once CHK supplies it, a placeholder while drafting,
+// otherwise the service area (see drafts.ts).
+const thirdFact = clientFacts.licenseNumber
+  ? { label: "Licensed & insured", value: `DOB #${clientFacts.licenseNumber}` }
+  : showDrafts
+    ? {
+        label: "Licensed & insured",
+        value: (
+          <>
+            DOB #<Placeholder>number</Placeholder>
+          </>
+        ),
+      }
+    : { label: "Service area", value: site.serviceArea.short }
 
 // The signature drawing: one building under the CHK roofline, the left half
 // restored (brick, lit windows) and the right half still an outline under scaffolding.
@@ -23,7 +39,7 @@ function ElevationDrawing() {
       viewBox="0 0 560 650"
       role="img"
       aria-label="Line drawing of a city building under the CHK roofline: the left half restored with lit windows, the right half still in outline under scaffolding"
-      className="mx-auto block h-auto w-full max-w-[300px] sm:max-w-[400px] lg:max-w-none"
+      className="mx-auto block h-auto w-full max-w-[220px] sm:max-w-[400px] lg:max-w-none"
     >
       <defs>
         <linearGradient id="hero-roof" x1="0" x2="1" y1="0" y2="0">
@@ -131,7 +147,7 @@ export default function ElevationHero() {
             commercial buildings across {site.serviceArea.long}.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <ButtonLink href="#estimate">Request an estimate</ButtonLink>
+            <ButtonLink href="#estimate">Get an estimate</ButtonLink>
             <ButtonLink href="/projects" variant="outlineLight">
               See our projects
             </ButtonLink>
@@ -155,19 +171,19 @@ export default function ElevationHero() {
       {/* Fact strip */}
       <div className="border-t border-steel-700 bg-charcoal-900">
         <dl className="container grid grid-cols-2 lg:grid-cols-4">
-          {facts.map((fact, index) => (
+          {[...facts.slice(0, 2), thirdFact, ...facts.slice(2)].map((fact, index) => (
             <div
               key={fact.label}
               className={`py-5 sm:py-6 ${index % 2 === 0 ? "pr-4 sm:pr-6" : "border-l border-steel-700 pl-4 sm:pl-6"} ${
                 index < 2 ? "border-b border-steel-700 lg:border-b-0" : ""
               } ${index === 2 ? "lg:border-l lg:pl-6" : ""}`}
             >
-              <dt className="font-display text-[11px] font-bold uppercase tracking-label text-steel-300">
+              <dt className="font-display text-xs font-bold uppercase tracking-label text-steel-300">
                 {fact.label}
               </dt>
               <dd className="mt-1.5 font-display text-lg font-bold sm:text-[22px]">
                 {/* Only allow line breaks after commas, e.g. "Mon–Sat," / "7 AM–8 PM" */}
-                {fact.value.split(", ").map((part, i, parts) => (
+                {typeof fact.value !== "string" ? fact.value : fact.value.split(", ").map((part, i, parts) => (
                   <Fragment key={part}>
                     <span className="whitespace-nowrap">
                       {part}

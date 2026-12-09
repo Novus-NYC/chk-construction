@@ -1,16 +1,18 @@
-import Image from "next/image"
 import Link from "next/link"
 import ButtonLink from "@/lib/components/button-link"
-import ConcreteDrawing from "@/lib/components/concrete-drawing"
 import ContactDetails from "@/lib/components/contact-details"
 import EstimateForm from "@/lib/components/estimate-form"
 import FramedImage from "@/lib/components/framed-image"
+import MapEmbed from "@/lib/components/map-embed"
 import ElevationHero from "@/lib/components/home/elevation-hero"
+import ProjectLog from "@/lib/components/home/project-log"
 import Reviews from "@/lib/components/home/reviews"
 import ProcessSteps from "@/lib/components/process-steps"
 import Reveal from "@/lib/components/reveal"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
-import { formatPostDate, posts, projectLog, projectPhotos, services } from "@/lib/content"
+import ServiceDrawing from "@/lib/components/service-drawing"
+import ViolationsCallout from "@/lib/components/violations-callout"
+import { services } from "@/lib/content"
 import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
@@ -20,13 +22,8 @@ export const metadata = pageMetadata({
   path: "/",
 })
 
-// Three photos for the homepage project mosaic: one tall, two square.
-const mosaic = ["fire-escape-brick", "rooftop-rigging", "exterior-wall-coating"].map(
-  (name) => projectPhotos.find((photo) => photo.src.includes(name))!,
-)
-
-// The angled bottom edge on service card images, like a roof pitch.
-const angledCrop = "[clip-path:polygon(0_0,100%_0,100%_86%,0_100%)]"
+// The angled bottom edge on service card drawings, like a roof pitch (tall cards only).
+const angledCrop = "sm:[clip-path:polygon(0_0,100%_0,100%_86%,0_100%)]"
 
 export default function HomePage() {
   return (
@@ -44,50 +41,53 @@ export default function HomePage() {
                 <br className="hidden md:block" /> that answers for all of them.
               </>
             }
-            aside={
-              <ButtonLink href="/services" variant="text">
-                All services →
-              </ButtonLink>
-            }
-            className="mb-12 md:mb-14"
+            className="mb-10 md:mb-14"
           />
 
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Phones: compact rows (small drawing beside the text). Larger screens: tall cards. */}
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
             {services.map((service, index) => (
               <li key={service.id}>
-                <Reveal delay={index * 90} className="h-full">
+                <Reveal delay={index * 60} className="h-full">
                   <Link
                     href={`/services#${service.id}`}
-                    className="group flex h-full flex-col bg-white transition-shadow hover:shadow-[0_0_0_2px_#F28A22]"
+                    className="group flex h-full items-stretch bg-white transition-shadow hover:shadow-[0_0_0_2px_#F28A22] sm:flex-col"
                   >
-                    <div className={`relative aspect-square ${angledCrop}`}>
-                      {service.photo ? (
-                        <Image
-                          src={service.photo.src}
-                          alt={service.photo.alt}
-                          fill
-                          sizes="(min-width: 1024px) 290px, (min-width: 640px) 45vw, 100vw"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <ConcreteDrawing className="h-full" />
-                      )}
+                    <div className={`relative aspect-square w-[104px] shrink-0 sm:w-auto ${angledCrop}`}>
+                      <ServiceDrawing
+                        service={service.id}
+                        className="h-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
+                      />
                     </div>
-                    <div className="flex flex-1 flex-col gap-2.5 px-6 pb-7 pt-2">
-                      <span className="font-display text-sm font-extrabold text-orange-deep">{index + 1}</span>
-                      <h3 className="font-display text-[22px] font-extrabold uppercase leading-tight transition-colors group-hover:text-orange-deep">
+                    <div className="flex flex-1 flex-col justify-center gap-1 px-4 py-3 sm:justify-start sm:gap-2.5 sm:px-6 sm:pb-7 sm:pt-2">
+                      <span className="hidden font-display text-sm font-extrabold text-orange-deep sm:block">{index + 1}</span>
+                      <h3 className="font-display text-[17px] font-extrabold uppercase leading-tight transition-colors group-hover:text-orange-deep sm:text-[22px]">
                         {service.title}
                       </h3>
-                      <p className="leading-relaxed text-steel-600">{service.summary}</p>
-                      <span className="mt-auto pt-2 font-display text-[13px] font-bold uppercase tracking-[0.06em]">
-                        Explore {service.title.toLowerCase()} →
+                      <p className="text-[15px] leading-snug text-steel-600 sm:text-base sm:leading-relaxed">{service.summary}</p>
+                      <span className="mt-auto hidden items-center gap-2 pt-2 font-display text-[13px] font-bold uppercase tracking-[0.06em] underline decoration-orange decoration-2 underline-offset-[6px] sm:inline-flex">
+                        Explore {service.title.toLowerCase()}
+                        <span aria-hidden="true" className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none">
+                          →
+                        </span>
                       </span>
                     </div>
+                    <span aria-hidden="true" className="self-center pr-4 text-xl text-orange sm:hidden">
+                      →
+                    </span>
                   </Link>
                 </Reveal>
               </li>
             ))}
           </ul>
+
+          <ButtonLink href="/services" variant="text" className="mt-6">
+            All services →
+          </ButtonLink>
+
+          <Reveal>
+            <ViolationsCallout className="mt-8" />
+          </Reveal>
         </div>
       </section>
 
@@ -114,86 +114,22 @@ export default function HomePage() {
 
       {/* Projects */}
       <section id="projects" className="bg-white py-20 md:py-28">
-        <div className="container grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-          <div>
-            <SectionHeading eyebrow="Project log" title="On the job across the city." />
-            <ul className="mt-9 border-t-[1.5px] border-charcoal">
-              {projectLog.map((project) => (
-                <li
-                  key={project.address}
-                  className="flex justify-between gap-4 border-b border-steel-200 py-[18px] last:border-b-[1.5px] last:border-charcoal"
-                >
-                  <span className="font-display text-[17px] font-bold">{project.address}</span>
-                  <span className="text-steel-600">{project.area}</span>
-                </li>
-              ))}
-            </ul>
-            <ButtonLink href="/projects" variant="text" className="mt-6">
-              All projects →
-            </ButtonLink>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {mosaic.map((photo, index) => (
-              <Reveal
-                key={photo.src}
-                delay={index * 100}
-                className={index === 0 ? "sm:row-span-2" : ""}
-              >
-                <figure className={`relative h-full ${index === 0 ? "aspect-square sm:aspect-auto sm:min-h-[420px]" : "aspect-square"}`}>
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover"
-                  />
-                  <figcaption className="absolute bottom-0 left-0 border-t-[3px] border-orange bg-charcoal px-3.5 py-2.5 text-sm text-white">
-                    {photo.title}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
+        <div className="container">
+          <SectionHeading
+            eyebrow="Project log"
+            title="Buildings across the city."
+            className="mb-10 md:mb-12"
+          />
+          <Reveal>
+            <ProjectLog />
+          </Reveal>
+          <ButtonLink href="/projects" variant="text" className="mt-6">
+            All projects →
+          </ButtonLink>
         </div>
       </section>
 
       <Reviews />
-
-      {/* Blog */}
-      <section id="notes" className="bg-paper py-20 md:py-24">
-        <div className="container grid gap-12 lg:grid-cols-[340px_minmax(0,1fr)]">
-          <div>
-            <SectionHeading eyebrow="Field notes" title="From the blog." />
-            <ButtonLink href="/blog" variant="text" className="mt-6">
-              All posts →
-            </ButtonLink>
-          </div>
-          <ul className="border-b-[1.5px] border-charcoal">
-            {posts.slice(0, 2).map((post, index) => (
-              <li key={post.href} className={index === 0 ? "border-t-[1.5px] border-charcoal" : "border-t border-steel-200"}>
-                <a
-                  href={post.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group grid gap-2 py-7 sm:grid-cols-[150px_minmax(0,1fr)_auto] sm:items-baseline sm:gap-8"
-                >
-                  <time dateTime={post.date} className="font-display text-xs font-bold uppercase tracking-[0.16em] text-steel-600">
-                    {formatPostDate(post.date)}
-                  </time>
-                  <span className="font-display text-xl font-bold leading-snug transition-colors group-hover:text-orange-deep sm:text-[22px]">
-                    {post.title}
-                    <span className="sr-only"> (opens on chkconstruction.com in a new tab)</span>
-                  </span>
-                  <span aria-hidden="true" className="hidden text-2xl text-orange transition-transform group-hover:translate-x-1 sm:block">
-                    →
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       {/* Estimate */}
       <section id="estimate" className="bg-grid-light border-t border-steel-200 py-20 md:py-28">
@@ -206,6 +142,7 @@ export default function HomePage() {
               estimate.
             </p>
             <ContactDetails />
+            <MapEmbed className="mt-10 aspect-[4/3] lg:aspect-[16/10]" />
           </div>
           <Reveal>
             <EstimateForm />

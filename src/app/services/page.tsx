@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
 import ButtonLink from "@/lib/components/button-link"
-import ConcreteDrawing from "@/lib/components/concrete-drawing"
 import CtaBand from "@/lib/components/cta-band"
 import FramedImage from "@/lib/components/framed-image"
 import PageHero from "@/lib/components/page-hero"
 import Reveal from "@/lib/components/reveal"
 import RoofMark from "@/lib/components/roof-mark"
 import SectionHeading, { Eyebrow } from "@/lib/components/section-heading"
+import ServiceDrawing from "@/lib/components/service-drawing"
 import SectorSkyline from "@/lib/components/services/sector-skyline"
-import { services } from "@/lib/content"
+import ViolationsCallout, { showViolationsCallout } from "@/lib/components/violations-callout"
+import { projectPhotos, services } from "@/lib/content"
 import { pageMetadata } from "@/lib/metadata"
 import { site } from "@/lib/site"
 
@@ -65,19 +66,9 @@ export default function ServicesPage() {
           >
             <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
               <Reveal className={flip ? "lg:order-2" : ""}>
-                {service.photo ? (
-                  <FramedImage
-                    src={service.photo.src}
-                    alt={service.photo.alt}
-                    sizes="(min-width: 1024px) 560px, 90vw"
-                    aspect="aspect-square"
-                    frame={flip ? "left" : "right"}
-                  />
-                ) : (
-                  <FramedImage aspect="aspect-square" frame={flip ? "left" : "right"}>
-                    <ConcreteDrawing className="h-full" />
-                  </FramedImage>
-                )}
+                <FramedImage aspect="aspect-square" frame={flip ? "left" : "right"}>
+                  <ServiceDrawing service={service.id} className="h-full" />
+                </FramedImage>
               </Reveal>
 
               <div>
@@ -100,14 +91,33 @@ export default function ServicesPage() {
                   ))}
                 </ul>
 
-                <ButtonLink href={`${site.estimateHref}?service=${service.id}`} className="mt-9">
-                  {estimateLabels[service.id]} →
-                </ButtonLink>
+                <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+                  <ButtonLink href={`${site.estimateHref}?service=${service.id}`}>
+                    {estimateLabels[service.id]} →
+                  </ButtonLink>
+                  {/* Proof next to the claim: link to this trade's job photos, if there are any. */}
+                  {projectPhotos.some((photo) => photo.category === service.id) && (
+                    <ButtonLink href={`/projects?trade=${service.id}`} variant="text">
+                      See {service.id} photos →
+                    </ButtonLink>
+                  )}
+                </div>
               </div>
             </div>
           </section>
         )
       })}
+
+      {/* Compliance work (hidden until CHK confirms, see drafts.ts) */}
+      {showViolationsCallout && (
+        <section aria-label="Violations and facade inspections" className="bg-white pb-20 md:pb-28">
+          <div className="container">
+            <Reveal>
+              <ViolationsCallout />
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Who we build for */}
       <section className="bg-grid-light border-t border-steel-200 py-20 md:py-28">
