@@ -26,6 +26,9 @@ const propertyTypes = [
   "Other",
 ]
 
+// "Violation" is left out of the urgent option until CHK confirms they do violation work.
+const timelines = ["Planning ahead", "In the next few weeks", "Urgent (leak or emergency)"]
+
 function validate(data: FormData): Errors {
   const errors: Errors = {}
   const value = (key: FieldName) => String(data.get(key) ?? "").trim()
@@ -149,6 +152,27 @@ export default function EstimateForm({ variant = "compact", defaultService }: Es
           <input id={p.id} name="address" type="text" autoComplete="street-address" aria-required="true" aria-invalid={p.invalid} aria-describedby={p.describedBy} className={inputClass} />
         )}
       </Field>
+
+      <fieldset className="sm:col-span-2">
+        <legend className={labelClass}>How soon?</legend>
+        <div className="mt-3 flex flex-wrap gap-2.5">
+          {timelines.map((timeline, index) => (
+            <label
+              key={timeline}
+              className="flex min-h-11 cursor-pointer items-center gap-2.5 border-[1.5px] border-steel-300 px-4 py-2 text-[15px] transition-colors hover:border-charcoal has-[:checked]:border-orange has-[:checked]:bg-orange/10 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-orange"
+            >
+              <input
+                type="radio"
+                name="timeline"
+                value={timeline}
+                defaultChecked={index === 0}
+                className="h-4 w-4 accent-[#A65208]"
+              />
+              {timeline}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       {full && (
         <Field name="property-type" label="Property type" className="sm:col-span-2">
