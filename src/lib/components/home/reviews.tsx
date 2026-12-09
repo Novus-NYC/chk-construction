@@ -1,14 +1,12 @@
-import ButtonLink from "@/lib/components/button-link"
 import Reveal from "@/lib/components/reveal"
 import { Eyebrow } from "@/lib/components/section-heading"
 import Stars from "@/lib/components/stars"
 import { featuredReview, formatScore, ratings, reviews, totalReviewCount, type Review } from "@/lib/content"
-import { site } from "@/lib/site"
 
-function Credit({ review, className = "" }: { review: Review; className?: string }) {
+function Credit({ review, stars = true, className = "" }: { review: Review; stars?: boolean; className?: string }) {
   return (
     <figcaption className={`flex flex-wrap items-baseline gap-x-3 gap-y-1 ${className}`}>
-      <Stars score={5} className="mr-1 self-center text-sm" />
+      {stars && <Stars score={5} className="mr-1 self-center text-sm" />}
       <span className="font-display font-bold text-white">{review.name}</span>
       <span className="text-sm text-steel-300">
         {review.job ? `${review.job} · ` : ""}
@@ -22,7 +20,7 @@ function Credit({ review, className = "" }: { review: Review; className?: string
 // grid of shorter quotes. All quotes and ratings are real (see content.ts).
 export default function Reviews() {
   return (
-    <section id="reviews" aria-labelledby="reviews-title" className="bg-charcoal pb-16 pt-20 text-white md:pb-20 md:pt-28">
+    <section id="reviews" aria-labelledby="reviews-title" className="bg-charcoal py-20 text-white md:py-28">
       <div className="container">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-16">
           <div>
@@ -36,7 +34,7 @@ export default function Reviews() {
             <p className="mt-6 max-w-[380px] text-lg leading-relaxed text-steel-100">
               {totalReviewCount} reviews from customers across three platforms.
             </p>
-            <dl className="mb-9 mt-7 max-w-[420px] border-t-[1.5px] border-steel-500">
+            <dl className="mt-7 max-w-[420px] border-t-[1.5px] border-steel-500">
               {ratings.map((rating) => (
                 <div
                   key={rating.platform}
@@ -53,7 +51,6 @@ export default function Reviews() {
                 </div>
               ))}
             </dl>
-            <ButtonLink href={site.estimateHref}>Get an estimate</ButtonLink>
           </div>
 
           <Reveal>
@@ -70,15 +67,16 @@ export default function Reviews() {
         </div>
 
         {/* Phones show the first three short quotes to keep the page moving. */}
-        <ul className="mt-16 grid gap-x-10 border-b border-steel-600 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
+        <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {reviews.map((review, index) => (
-            <li key={review.name} className={`border-t border-steel-600 ${index >= 3 ? "hidden sm:block" : ""}`}>
-              <Reveal delay={(index % 3) * 90} className="h-full">
-                <figure className="flex h-full flex-col gap-5 pb-8 pt-7">
+            <li key={review.name} className={index >= 3 ? "hidden sm:block" : ""}>
+              <Reveal delay={(index % 3) * 60} className="h-full">
+                <figure className="flex h-full flex-col gap-5 border-t-[3px] border-amber bg-charcoal-700 px-6 pb-6 pt-6 sm:px-7">
+                  <Stars score={5} />
                   <blockquote className="text-lg leading-relaxed text-steel-100">
                     <p>{review.quote}</p>
                   </blockquote>
-                  <Credit review={review} className="mt-auto" />
+                  <Credit review={review} stars={false} className="mt-auto border-t border-steel-600 pt-4" />
                 </figure>
               </Reveal>
             </li>

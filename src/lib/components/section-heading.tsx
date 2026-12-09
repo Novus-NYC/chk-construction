@@ -13,7 +13,7 @@ type EyebrowProps = {
 export function Eyebrow({ children, tone = "light", className = "" }: EyebrowProps) {
   return (
     <p
-      className={`flex items-center gap-3 font-display text-[11px] font-bold uppercase tracking-[0.18em] sm:text-xs sm:tracking-label ${
+      className={`flex items-center gap-3 font-display text-xs font-bold uppercase tracking-[0.18em] sm:tracking-label ${
         tone === "dark" ? "text-amber" : "text-orange-deep"
       } ${className}`}
     >

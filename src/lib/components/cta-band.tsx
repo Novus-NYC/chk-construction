@@ -17,7 +17,7 @@ export default function CtaBand() {
           </p>
         </div>
         <ButtonLink href={site.estimateHref} variant="dark" className="shrink-0 self-start md:self-auto">
-          Request an estimate →
+          Get an estimate →
         </ButtonLink>
       </div>
     </section>
