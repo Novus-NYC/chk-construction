@@ -27,7 +27,7 @@ export default function SectorSkyline() {
     <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
       {sectors.map((sector, index) => (
         <li key={sector.id} className="group">
-          <Reveal delay={index * 70}>
+          <Reveal delay={index * 60}>
             <div className="border-b-2 border-charcoal px-2 pt-6 sm:pr-4">
               <svg viewBox="0 0 160 150" aria-hidden="true" className="block h-[110px] w-full sm:h-[150px]">
                 <g

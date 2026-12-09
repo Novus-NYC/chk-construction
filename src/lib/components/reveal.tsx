@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 
 type RevealProps = {
-  children: ReactNode
-  // Milliseconds to wait before this item appears. Use small steps (80 to 120)
-  // to stagger items in a row.
+  children?: ReactNode
+  // Milliseconds to wait before this item appears. Stagger items in a row by
+  // 60ms each (index * 60) so a row settles in well under half a second.
   delay?: number
   className?: string
 }
@@ -27,7 +27,9 @@ export default function Reveal({ children, delay = 0, className }: RevealProps) 
           observer.disconnect()
         }
       },
-      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 },
+      // Fires once the element is 10% of the screen height inside the viewport,
+      // so the fade happens where people can see it (Novus mentor recipe).
+      { rootMargin: "0px 0px -10% 0px", threshold: 0 },
     )
     observer.observe(element)
     return () => observer.disconnect()

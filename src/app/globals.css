@@ -49,15 +49,27 @@
    Content is only hidden when JavaScript is running (html.js), so it never
    stays invisible if scripts fail. */
 .js [data-reveal="hidden"] {
-  opacity: 0;
-  transform: translateY(18px);
+  opacity: 0.4;
+  transform: translateY(12px);
 }
 
+/* Short and subtle on purpose: content must never look missing mid-scroll. */
 .js [data-reveal] {
   transition:
-    opacity 600ms ease,
-    transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    opacity 300ms ease,
+    transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Process line: draws downward instead of fading (the steps themselves never fade). */
+.js .reveal-line[data-reveal="hidden"] {
+  opacity: 1;
+  transform: scaleY(0);
+}
+
+.js .reveal-line[data-reveal] {
+  transform-origin: top;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* Hero signature: the restored half of the building sweeps in once,
@@ -97,7 +109,8 @@
     scroll-behavior: auto;
   }
 
-  .js [data-reveal="hidden"] {
+  .js [data-reveal="hidden"],
+  .js .reveal-line[data-reveal="hidden"] {
     opacity: 1;
     transform: none;
   }
